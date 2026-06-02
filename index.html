@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALIGN - Bimbingan dan Konseling</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Halaman Login -->
+    <div id="login-page" class="container">
+        <div class="login-card">
+            <div class="login-header">
+                <span class="logo-icon">⭐</span>
+                <h1>ALIGN</h1>
+            </div>
+            <p class="subtitle">Alin Lisnawati Independence Group</p>
+            <p class="tagline">BIMBINGAN KELOMPOK• Bimbingan & Konseling</p>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="fullname">Nama Lengkap</label>
+                    <input type="text" id="fullname" placeholder="Tulis nama lengkap Anda" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Tulis email aktif Anda" required>
+                </div>
+                <button type="submit" class="btn-login">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard (Hidden Saat Login) -->
+    <div id="dashboard-page" class="dashboard-container" style="display: none;">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <span>⭐</span> ALIGN
+            </div>
+            <p class="brand-sub">Alin Lisnawati Independence Group Navigation</p>
+            
+            <nav class="nav-menu">
+                <a href="#" onclick="showPage('home')" class="nav-link active" id="nav-home">
+                    <span class="nav-icon">🏠</span> Beranda
+                </a>
+                <a href="#" onclick="showPage('emodul')" class="nav-link" id="nav-emodul">
+                    <span class="nav-icon">📚</span> E-Modul
+                </a>
+                <a href="#" onclick="showPage('rpl')" class="nav-link" id="nav-rpl">
+                    <span class="nav-icon">📋</span> RPL
+                </a>
+                <a href="#" onclick="showPage('refleksi')" class="nav-link" id="nav-refleksi">
+                    <span class="nav-icon">📝</span> Refleksi
+                </a>
+                <a href="#" onclick="showPage('contact')" class="nav-link" id="nav-contact">
+                    <span class="nav-icon">📞</span> Kontak
+                </a>
+            </nav>
+            
+            <div class="user-info">
+                <p class="user-label">Login sebagai:</p>
+                <p class="user-name" id="display-name">Siswa</p>
+                <button onclick="logout()" class="btn-logout">Keluar</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            
+            <!-- BERANDA -->
+            <div id="content-home" class="content-section">
+                <div class="welcome-banner">
+                    <h1>Selamat Datang di ALIGN</h1>
+                    <p>Alin Lisnawati Independence Group Navigation</p>
+                </div>
+                
+                <div class="welcome-card">
+                    <h2>Halo, <span id="welcome-name"></span>! 👋</h2>
+                    <p>Anda telah berhasil login ke portal <strong>ALIGN</strong></p>
+                    <p>Website Bimbingan Kelompok ini menyediakan sumber belajar mengenai kemandirian berbasis teori <strong>Erik Erikson: Identity versus Role Confusion</strong>.</p>
+                </div>
+
+                <div class="quick-links">
+                    <div class="quick-card" onclick="showPage('emodul')">
+                        <span class="quick-icon">📚</span>
+                        <h4>E-Modul</h4>
+                    </div>
+                    <div class="quick-card" onclick="showPage('rpl')">
+                        <span class="quick-icon">📋</span>
+                        <h4>RPL</h4>
+                    </div>
+                    <div class="quick-card" onclick="showPage('refleksi')">
+                        <span class="quick-icon">📝</span>
+                        <h4>Refleksi</h4>
+                    </div>
+                    <div class="quick-card" onclick="showPage('contact')">
+                        <span class="quick-icon">📞</span>
+                        <h4>Kontak</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- E-MODUL -->
+            <div id="content-emodul" class="content-section" style="display: none;">
+                <div class="page-header">
+                    <h2>📚 E-Modul Kemandirian</h2>
+                    <p>Identity versus Role Confusion - 4 Aspek Kemandirian</p>
+                </div>
+
+                <div class="modul-grid">
+                    <div class="modul-card" onclick="bukaModul(1)">
+                        <div class="modul-badge">01</div>
+                        <h4>Identitas Diri</h4>
+                        <p>Mengenal siapa diri Anda</p>
+                    </div>
+                    <div class="modul-card" onclick="bukaModul(2)">
+                        <div class="modul-badge">02</div>
+                        <h4>Peran Sosial</h4>
+                        <p>Peran dalam kehidupan</p>
+                    </div>
+                    <div class="modul-card" onclick="bukaModul(3)">
+                        <div class="modul-badge">03</div>
+                        <h4>Visi Masa Depan</h4>
+                        <p>Tujuan hidup</p>
+                    </div>
+                    <div class="modul-card" onclick="bukaModul(4)">
+                        <div class="modul-badge">04</div>
+                        <h4>Kemandirian Emosional</h4>
+                        <p>Mengelola emosi</p>
+                    </div>
+                </div>
+
+                <div id="modal-materi" class="modal" style="display: none;">
+                    <div class="modal-overlay" onclick="tutupModul()"></div>
+                    <div class="modal-box">
+                        <button class="modal-close" onclick="tutupModul()">×</button>
+                        <div id="isi-materi"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RPL -->
+            <div id="content-rpl" class="content-section" style="display: none;">
+                <div class="page-header">
+                    <h2>📋 RPL</h2>
+                    <p>Rencana Program Layanan BK</p>
+                </div>
+
+                <div class="rpl-program">
+                    <h3>01. "Siapakah Aku Sebenarnya?"</h3>
+                    <p><strong>Tujuan:</strong> Siswa mengidentifikasi identitas diri</p>
+                    <p><strong>Waktu:</strong> 2 x 40 menit</p>
+                </div>
+
+                <div class="rpl-program">
+                    <h3>02. "Aku Harus Bagaimana?"</h3>
+                    <p><strong>Tujuan:</strong> Siswa memahami berbagai peran</p>
+                    <p><strong>Waktu:</strong> 2 x 40 menit</p>
+                </div>
+
+                <div class="rpl-program">
+                    <h3>03. "Aku Bisa!"</h3>
+                    <p><strong>Tujuan:</strong> Siswa membangun kemandirian</p>
+                    <p><strong>Waktu:</strong> 2 x 40 menit</p>
+                </div>
+            </div>
+
+            <!-- REFLEKSI -->
+            <div id="content-refleksi" class="content-section" style="display: none;">
+                <div class="page-header">
+                    <h2>📝 Refleksi & Evaluasi</h2>
+                    <p>Lembar refleksi dan kerja</p>
+                </div>
+
+                <div class="refleksi-card">
+                    <h3>Lembar Refleksi 1: Identitas Diri</h3>
+                    <label>Siapa saya sebenarnya?</label>
+                    <textarea placeholder="Tulis refleksi..."></textarea>
+                    <label>Apa kekuatan saya?</label>
+                    <textarea placeholder="Tulis refleksi..."></textarea>
+                </div>
+
+                <div class="refleksi-card">
+                    <h3>Lembar Refleksi 2: Peran Saya</h3>
+                    <label>Peran apa yang saya miliki?</label>
+                    <textarea placeholder="Tulis refleksi..."></textarea>
+                </div>
+
+                <div class="refleksi-card">
+                    <h3>Lembar Refleksi 3: Kemandirian</h3>
+                    <label>Seberapa mandiri saya?</label>
+                    <textarea placeholder="Tulis refleksi..."></textarea>
+                </div>
+            </div>
+
+            <!-- KONTAK -->
+            <div id="content-contact" class="content-section" style="display: none;">
+                <div class="page-header">
+                    <h2>📞 Hubungi Kami</h2>
+                    <p>Kirim pesan ke guru BK</p>
+                </div>
+
+                <div class="contact-form-box">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label>Nama Anda</label>
+                            <input type="text" id="sender-name" placeholder="Nama lengkap">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Anda</label>
+                            <input type="email" id="sender-email" placeholder="Email aktif">
+                        </div>
+                        <div class="form-group">
+                            <label>Pesan</label>
+                            <textarea id="message-content" placeholder="Tulis pesan..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-login">Kirim Pesan</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
